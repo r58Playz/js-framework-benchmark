@@ -1,0 +1,24 @@
+{
+	"name": "dreamland",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc && vite build",
+		"preview": "vite preview"
+	},
+	"devDependencies": {
+		"typescript": "~5.9.2",
+		"vite": "^7.1.7"
+	},
+	"dependencies": {
+		"dreamland": "github:mercuryworkshop/dreamlandjs"
+	},
+	"js-framework-benchmark": {
+		"frameworkVersionFromPackage": "dreamland",
+		"frameworkHomeURL": "https://dreamland.js.org/",
+		"customURL": "/dist",
+		"issues": []
+	}
+}
