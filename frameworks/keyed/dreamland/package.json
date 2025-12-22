@@ -13,7 +13,7 @@
 		"vite": "^7.1.7"
 	},
 	"dependencies": {
-		"dreamland": "github:mercuryworkshop/dreamlandjs"
+		"dreamland": "link:~/Documents/dl/dreamland"
 	},
 	"js-framework-benchmark": {
 		"frameworkVersionFromPackage": "dreamland",

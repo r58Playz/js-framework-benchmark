@@ -2,6 +2,9 @@ import { createDelegate, type Component, type ComponentInstance, type Delegate }
 
 let id = 1;
 
+let adjectives = ["pretty", "large", "big", "small", "tall", "short", "long", "handsome", "plain", "quaint", "clean", "elegant", "easy", "angry", "crazy", "helpful", "mushy", "odd", "unsightly", "adorable", "important", "inexpensive", "cheap", "expensive", "fancy"]; // prettier-ignore
+let colors = ["red", "yellow", "blue", "green", "pink", "brown", "purple", "brown", "white", "black", "orange"]; // prettier-ignore
+let nouns = ["table", "chair", "house", "bbq", "desk", "car", "pony", "cookie", "sandwich", "burger", "pizza", "mouse", "keyboard"]; // prettier-ignore
 let _random = (max: number) => Math.round(Math.random() * 1000) % max;
 
 let Button: Component<{ id: string, text: string, "on:click": () => void }> = function() {
@@ -33,6 +36,7 @@ let Row: Component<{ id: number, name: string, selectedId: number, remove: Deleg
 
 let App: Component<{}, { data: ComponentInstance<typeof Row>[], selected: number }> = function() {
 	this.selected = -1;
+	this.data = [];
 
 	let remove = createDelegate<number>();
 	remove.listen(id => {
@@ -40,10 +44,6 @@ let App: Component<{}, { data: ComponentInstance<typeof Row>[], selected: number
 	});
 
 	let data = (count: number) => {
-		let adjectives = ["pretty", "large", "big", "small", "tall", "short", "long", "handsome", "plain", "quaint", "clean", "elegant", "easy", "angry", "crazy", "helpful", "mushy", "odd", "unsightly", "adorable", "important", "inexpensive", "cheap", "expensive", "fancy"]; // prettier-ignore
-		let colors = ["red", "yellow", "blue", "green", "pink", "brown", "purple", "brown", "white", "black", "orange"]; // prettier-ignore
-		let nouns = ["table", "chair", "house", "bbq", "desk", "car", "pony", "cookie", "sandwich", "burger", "pizza", "mouse", "keyboard"]; // prettier-ignore
-
 		let data = Array.from(Array(count), () => adjectives[_random(adjectives.length)] + " " + colors[_random(colors.length)] + " " + nouns[_random(nouns.length)]);
 		return data.map(x => <Row id={id++} name={x} selectedId={use(this.selected)} remove={remove} /> as ComponentInstance<typeof Row>);
 	}
