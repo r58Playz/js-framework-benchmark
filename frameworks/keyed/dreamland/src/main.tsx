@@ -1,4 +1,4 @@
-import { createDelegate, type Component, type ComponentInstance, type Delegate } from "dreamland/core";
+import { createDelegate, type Delegate, type FC, type ComponentInstance } from "dreamland/core";
 
 let id = 1;
 
@@ -7,7 +7,7 @@ let colors = ["red", "yellow", "blue", "green", "pink", "brown", "purple", "brow
 let nouns = ["table", "chair", "house", "bbq", "desk", "car", "pony", "cookie", "sandwich", "burger", "pizza", "mouse", "keyboard"]; // prettier-ignore
 let _random = (max: number) => Math.round(Math.random() * 1000) % max;
 
-let Button: Component<{ id: string, text: string, "on:click": () => void }> = function() {
+function Button(this: FC<{ id: string, text: string, "on:click": () => void }>) {
 	return (
 		<div class="col-sm-6 smallpad">
 			<button id={this.id} class="btn btn-primary btn-block" type="button" on:click={this["on:click"]}>
@@ -17,10 +17,10 @@ let Button: Component<{ id: string, text: string, "on:click": () => void }> = fu
 	)
 }
 
-let Row: Component<{ id: number, name: string, selectedId: number, remove: Delegate<number> }> = function() {
+function Row(this: FC<{ id: number, name: string, selectedId: number, remove: Delegate<number> }>) {
 	return (
 		<tr class:danger={use(this.selectedId).map(x => x === this.id)}>
-			<td class="col-md-1">{use(this.id)}</td>
+			<td class="col-md-1">{this.id}</td>
 			<td class="col-md-4">
 				<a on:click={() => this.selectedId = this.id}>{use(this.name)}</a>
 			</td>
@@ -34,9 +34,10 @@ let Row: Component<{ id: number, name: string, selectedId: number, remove: Deleg
 	)
 }
 
-let App: Component<{}, { data: ComponentInstance<typeof Row>[], selected: number }> = function() {
+function App(this: FC<{}, { data: ComponentInstance<typeof Row>[], selected: number }>) {
 	this.selected = -1;
 	this.data = [];
+	let selected = use(this.selected);
 
 	let remove = createDelegate<number>();
 	remove.listen(id => {
@@ -45,7 +46,7 @@ let App: Component<{}, { data: ComponentInstance<typeof Row>[], selected: number
 
 	let data = (count: number) => {
 		let data = Array.from(Array(count), () => adjectives[_random(adjectives.length)] + " " + colors[_random(colors.length)] + " " + nouns[_random(nouns.length)]);
-		return data.map(x => <Row id={id++} name={x} selectedId={use(this.selected)} remove={remove} /> as ComponentInstance<typeof Row>);
+		return data.map(x => <Row id={id++} name={x} selectedId={selected} remove={remove} /> as ComponentInstance<typeof Row>);
 	}
 
 	let update = () => {
